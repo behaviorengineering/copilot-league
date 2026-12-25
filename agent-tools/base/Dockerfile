@@ -11,6 +11,7 @@
 #     --build-arg PACKAGE_REGISTRY_HOST=<PACKAGE_REGISTRY_HOST> \
 #     --build-arg CORP_CA_CERT_URL=<CORP_CA_CERT_URL> \
 #     --build-arg DEBIAN_REPO_PATH=<DEBIAN_REPO_PATH> \
+#     --build-arg DEBIAN_SECURITY_REPO_PATH=<DEBIAN_SECURITY_REPO_PATH> \
 #     --secret id=username,env=REGISTRY_USER \
 #     --secret id=token,env=REGISTRY_TOKEN \
 #     -t local-agent-tool-base "$AGENT_TOOLS/base"
@@ -22,6 +23,9 @@ ARG PACKAGE_REGISTRY_HOST
 ARG CORP_CA_CERT_URL
 ARG DEBIAN_REPO_PATH
 ARG DEBIAN_SUITE=bookworm
+# The security mirror. The base image carries security updates, so without this
+# apt cannot match -dev packages to the libraries already installed.
+ARG DEBIAN_SECURITY_REPO_PATH
 
 # Step 1: Fetch corporate CA cert from the package registry
 # --insecure required — cert is not yet trusted at this point
@@ -46,6 +50,10 @@ RUN --mount=type=secret,id=username \
     TOKEN=$(cat /run/secrets/token) && \
     echo "deb https://${USERNAME}:${TOKEN}@${PACKAGE_REGISTRY_HOST}/${DEBIAN_REPO_PATH} ${DEBIAN_SUITE} main" \
         > /etc/apt/sources.list.d/registry.list && \
+    if [ -n "${DEBIAN_SECURITY_REPO_PATH}" ]; then \
+        echo "deb https://${USERNAME}:${TOKEN}@${PACKAGE_REGISTRY_HOST}/${DEBIAN_SECURITY_REPO_PATH} ${DEBIAN_SUITE}-security main" \
+            >> /etc/apt/sources.list.d/registry.list; \
+    fi && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
         gcc g++ make git \

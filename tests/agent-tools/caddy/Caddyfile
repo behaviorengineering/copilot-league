@@ -47,6 +47,16 @@
 		file_server
 	}
 
+	handle_path /artifactory/debian-security-repo/* {
+		import corp_auth
+		rewrite * /debian-security{path}
+		reverse_proxy https://deb.debian.org {
+			header_up Host deb.debian.org
+			header_up Authorization ""
+			flush_interval -1
+		}
+	}
+
 	handle_path /artifactory/debian-repo/* {
 		import corp_auth
 		rewrite * /debian{path}

@@ -80,6 +80,7 @@ class CorpRegistry:
     listen_base: str
     ca_url: str
     debian_repo_path: str
+    debian_security_repo_path: str
     pip_index_path: str
     npm_virtual_path: str
     username_file: Path
@@ -231,6 +232,8 @@ def _corp_build_flags(docker: str, registry: CorpRegistry) -> list[str]:
             "--build-arg",
             f"DEBIAN_REPO_PATH={registry.debian_repo_path}",
             "--build-arg",
+            f"DEBIAN_SECURITY_REPO_PATH={registry.debian_security_repo_path}",
+            "--build-arg",
             f"PIP_INDEX_PATH={registry.pip_index_path}",
             "--build-arg",
             f"NPM_VIRTUAL_PATH={registry.npm_virtual_path}",
@@ -304,6 +307,7 @@ def corp_registry(
                 "/artifactory/generic/security/certificates/corp-ca.pem"
             ),
             debian_repo_path="artifactory/debian-repo",
+            debian_security_repo_path="artifactory/debian-security-repo",
             pip_index_path="artifactory/api/pypi/pypi-virtual/simple",
             npm_virtual_path="artifactory/api/npm/npm-virtual/",
             username_file=username_file,
