@@ -36,6 +36,7 @@ Shipped placeholders assume `REGISTRY_VENDOR=artifactory`. A Nexus org MUST repl
 | `NPM_VIRTUAL_PATH` | `artifactory/api/npm/npm-virtual/` | npm `--registry` path after host |
 | `GOPROXY` | `https://artifactory.example.com/artifactory/api/go/go-dependencies,direct` | `go env -w GOPROXY=...` |
 | `DEBIAN_REPO_PATH` | `artifactory/debian-repo` | apt `deb` path after host (includes vendor prefix) |
+| `DEBIAN_SECURITY_REPO_PATH` | `artifactory/debian-security-repo` | apt security mirror path after host; without it the corp base build can fail on `-dev` packages |
 | `CORP_CA_CERT_URL` | `https://artifactory.example.com/artifactory/generic/security/certificates/corp-ca.pem` | Corporate CA fetch in Dockerfiles |
 | `HTTP_PROXY` | `http://proxy.example.com:8080` | `HTTP_PROXY` / `HTTPS_PROXY` |
 | `NO_PROXY` | `localhost,127.0.0.1,.internal.example.com,artifactory.example.com` | MUST include `PACKAGE_REGISTRY_HOST` |
@@ -63,6 +64,7 @@ When filling Values, copy the column that matches `REGISTRY_VENDOR`. `<repo>` is
 | `NPM_VIRTUAL_PATH` | `artifactory/api/npm/<repo>/` | `repository/<repo>/` |
 | `GOPROXY` | `https://HOST/artifactory/api/go/<repo>,direct` | `https://HOST/repository/<repo>,direct` |
 | `DEBIAN_REPO_PATH` | `artifactory/<repo>` | `repository/<repo>` |
+| `DEBIAN_SECURITY_REPO_PATH` | `artifactory/<security-repo>` | `repository/<security-repo>` |
 | `CORP_CA_CERT_URL` | `https://HOST/artifactory/<raw-repo>/.../corp-ca.pem` | `https://HOST/repository/<raw-repo>/.../corp-ca.pem` |
 | `DOCKER_PULL_DOMAIN` | `<repo>.artifactory.example.com` | `nexus.example.com:<port>` or `docker-pull.nexus.example.com` |
 | `DOCKER_PUSH_DOMAIN` | `<repo>.artifactory.example.com` | `nexus.example.com:<port>` or `docker-push.nexus.example.com` |
@@ -76,6 +78,7 @@ Worked Nexus example (do not use unless `REGISTRY_VENDOR` is `nexus`):
 | `NPM_VIRTUAL_PATH` | `repository/npm-group/` |
 | `GOPROXY` | `https://nexus.example.com/repository/go-group,direct` |
 | `DEBIAN_REPO_PATH` | `repository/debian-proxy` |
+| `DEBIAN_SECURITY_REPO_PATH` | `repository/debian-security-proxy` |
 | `CORP_CA_CERT_URL` | `https://nexus.example.com/repository/raw-hosted/security/certificates/corp-ca.pem` |
 | `DOCKER_PULL_DOMAIN` | `nexus.example.com:8082` |
 | `DOCKER_PUSH_DOMAIN` | `nexus.example.com:8083` |

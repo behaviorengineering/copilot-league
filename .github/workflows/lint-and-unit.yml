@@ -2,14 +2,6 @@ name: lint-and-unit
 
 on:
   pull_request:
-    paths:
-      - "agents/**"
-      - "instructions/**"
-      - "scripts/**"
-      - "tests/**"
-      - "agent-tools/python-quality/**"
-      - "pyproject.toml"
-      - ".github/workflows/lint-and-unit.yml"
   push:
     branches: [main, master]
     paths:
